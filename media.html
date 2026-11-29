@@ -6,7 +6,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CGMK">
 <script src="js/cgmk-pwa.js" defer></script>
-</head>
+<style>
+.cgmk-photo-lightbox{z-index:11000;padding:70px 16px 20px;gap:12px;overflow:auto;overscroll-behavior:contain}
+.cgmk-photo-lightbox .cgmk-preview-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;width:min(100%,1500px);min-height:0;touch-action:pan-y pinch-zoom}
+.cgmk-photo-lightbox .cgmk-preview-stage img{width:100%;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;min-width:0}
+.cgmk-photo-lightbox .cgmk-preview-arrow,.cgmk-photo-lightbox .cgmk-preview-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:#2e2e2e;color:#fff!important;border-radius:50%;width:44px;height:44px;cursor:pointer;text-decoration:none}
+.cgmk-photo-lightbox .cgmk-preview-arrow:disabled{opacity:.3;cursor:default}
+.cgmk-photo-lightbox .cgmk-preview-download{border-radius:999px;width:auto;padding:0 18px;background:#fff;color:#111!important;font:700 14px 'Cabinet Grotesk',sans-serif}
+.cgmk-photo-lightbox .cgmk-preview-footer{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.cgmk-photo-lightbox .cgmk-preview-footer p{margin:0}
+.cgmk-photo-lightbox :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){.cgmk-photo-lightbox{padding:65px 8px 16px}.cgmk-photo-lightbox .cgmk-preview-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px}.cgmk-photo-lightbox .cgmk-preview-arrow{width:36px;height:40px}.cgmk-photo-lightbox .cgmk-preview-footer{gap:8px}}
+</style></head>
 <body class="cgmk-media-page" id="top">
 <header class="cgmk-header cgmk-inner-header" id="cgmkHeader"><a class="cgmk-brand" href="index.html" aria-label="CGMK home">CGMK<span class="cgmk-brand-dot">.</span></a><nav class="cgmk-nav" id="cgmkNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="media.html" aria-current="page">Media</a><a href="index.html#activities">Events</a>
 <a href="give.html">Give</a><a href="contact.html">Contact</a></nav><a class="cgmk-nav-action" href="https://www.youtube.com/@cgmkaruabuja977/live" target="_blank" rel="noopener noreferrer">Watch Live <span aria-hidden="true">↗</span></a><button type="button" class="cgmk-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="cgmkNav"><span></span><span></span></button></header>
@@ -42,7 +53,7 @@
 <button type="button" class="cgmk-library-card" data-section="gallery" data-group="Youth" data-title="Youth fellowship" data-image="https://res.cloudinary.com/htec4rnl/image/upload/v1795063629/IMG_8313.jpg" aria-label="View Youth fellowship photo 25"><span class="cgmk-library-art"><img src="https://res.cloudinary.com/htec4rnl/image/upload/v1795063629/IMG_8313.jpg" alt="Youth fellowship photograph" loading="lazy" decoding="async"></span><span class="cgmk-library-caption"><strong>Youth fellowship</strong><span>Youth <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></span></button></div>
 <div class="cgmk-media-no-results" id="mediaEmpty" hidden><i class="bi bi-collection"></i><h3 id="mediaEmptyTitle">Nothing found</h3><p id="mediaEmptyDescription">Try another search or filter.</p></div>
 </section></main>
-<div class="cgmk-photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden><button class="cgmk-lightbox-close" type="button" aria-label="Close image preview"><i class="bi bi-x-lg"></i></button><img src="" alt=""><p></p></div>
+<div class="cgmk-photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden><button class="cgmk-lightbox-close" type="button" aria-label="Close image preview"><i class="bi bi-x-lg" aria-hidden="true"></i></button><div class="cgmk-preview-stage"><button class="cgmk-preview-arrow" id="photoPrev" type="button" aria-label="Previous photo"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><img alt=""><button class="cgmk-preview-arrow" id="photoNext" type="button" aria-label="Next photo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div><div class="cgmk-preview-footer"><p aria-live="polite"></p><a class="cgmk-preview-download" id="photoDownload" download target="_blank" rel="noopener noreferrer"><i class="bi bi-download" aria-hidden="true"></i> Download</a></div></div>
 <script src="js/cgmk-home.js?v=20261122-drawer-v3"></script><script>
 (()=>{'use strict';
 const settings={
@@ -62,9 +73,25 @@ function render(){
  buttons.forEach(b=>{const chosen=b.dataset.section===section;b.classList.toggle('is-selected',chosen);b.setAttribute('aria-pressed',String(chosen));});
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{section=b.dataset.section;tag='All';search.value='';render();}));search.addEventListener('input',render);
-const lightbox=document.querySelector('#photoLightbox'),lightImage=lightbox.querySelector('img'),lightCaption=lightbox.querySelector('p');let lastFocused=null;
-function close(){lightbox.hidden=true;document.body.classList.remove('cgmk-no-scroll');lightImage.removeAttribute('src');lastFocused?.focus();}
-cards.forEach(card=>card.addEventListener('click',()=>{lastFocused=card;lightImage.src=card.dataset.image;lightImage.alt=card.dataset.title;lightCaption.textContent=card.dataset.title;lightbox.hidden=false;document.body.classList.add('cgmk-no-scroll');lightbox.querySelector('button').focus();}));
-lightbox.querySelector('button').addEventListener('click',close);lightbox.addEventListener('click',e=>{if(e.target===lightbox)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lightbox.hidden)close();});render();
+const lightbox=document.querySelector('#photoLightbox'),lightImage=lightbox.querySelector('img'),lightCaption=lightbox.querySelector('p'),previous=document.querySelector('#photoPrev'),next=document.querySelector('#photoNext'),download=document.querySelector('#photoDownload'),closeButton=lightbox.querySelector('.cgmk-lightbox-close'),stage=lightbox.querySelector('.cgmk-preview-stage');
+let lastFocused=null,visiblePhotos=[],photoIndex=0,touchStart=null;
+function showPhoto(index){
+ if(index<0||index>=visiblePhotos.length)return;
+ photoIndex=index;const card=visiblePhotos[index];lightImage.src=card.dataset.image;lightImage.alt=card.dataset.title;
+ lightCaption.textContent=card.dataset.title+' · '+(index+1)+' / '+visiblePhotos.length;
+ const url=new URL(card.dataset.image,location.href);
+ if(url.hostname==='res.cloudinary.com'&&url.pathname.includes('/image/upload/'))url.pathname=url.pathname.replace('/image/upload/','/image/upload/fl_attachment/');
+ download.href=url.href;download.download=decodeURIComponent(url.pathname.split('/').pop());
+ previous.disabled=index===0;next.disabled=index===visiblePhotos.length-1;
+}
+function close(){lightbox.hidden=true;document.body.classList.remove('cgmk-no-scroll');lightImage.removeAttribute('src');download.removeAttribute('href');touchStart=null;lastFocused?.focus();}
+cards.forEach(card=>card.addEventListener('click',()=>{if(card.hidden)return;lastFocused=card;visiblePhotos=cards.filter(item=>!item.hidden);showPhoto(visiblePhotos.indexOf(card));lightbox.hidden=false;document.body.classList.add('cgmk-no-scroll');closeButton.focus();}));
+previous.addEventListener('click',()=>showPhoto(photoIndex-1));next.addEventListener('click',()=>showPhoto(photoIndex+1));
+closeButton.addEventListener('click',close);lightbox.addEventListener('click',e=>{if(e.target===lightbox)close();});
+stage.addEventListener('touchstart',e=>{touchStart=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+stage.addEventListener('touchcancel',()=>{touchStart=null;});
+stage.addEventListener('touchend',e=>{if(!touchStart)return;const point=e.changedTouches[0],dx=point.clientX-touchStart.x,dy=point.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)showPhoto(photoIndex+(dx<0?1:-1));},{passive:true});
+document.addEventListener('keydown',e=>{if(lightbox.hidden)return;if(e.key==='Escape'){close();return;}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1));}if(e.key==='Tab'){const controls=[closeButton,previous,next,download].filter(el=>!el.disabled);const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+render();
 })();
 </script></body></html>
