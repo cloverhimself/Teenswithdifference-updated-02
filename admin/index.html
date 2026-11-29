@@ -4,23 +4,23 @@
 <title>CGMK Admin Preview | Church Operations</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700,800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="../admin/admin.css">
+<link rel="stylesheet" href="../admin/admin.css?v=20261129-layout">
 </head><body>
 <div class="adm-shell">
   <aside class="adm-sidebar" id="adminSidebar" aria-label="Admin navigation">
-    <div class="adm-brand"><span class="adm-brand-icon">C</span><div><strong>CGMK Admin</strong><small>Church operations</small></div></div>
+    <div class="adm-brand"><img class="adm-brand-icon" src="https://res.cloudinary.com/htec4rnl/image/upload/c_pad,h_192,w_192/v1795313662/cgmk-official-emblem-uploaded-transparent.png" alt="CGMK emblem" width="44" height="44"><div><strong>CGMK Admin</strong><small>Church operations</small></div></div>
     <div class="adm-sidebar-menu"><p>WORKSPACE</p>
-      <button type="button" class="adm-menu-link active" data-view="overview"><i class="bi bi-grid-1x2"></i> Overview</button>
-      <button type="button" class="adm-menu-link" data-view="events"><i class="bi bi-calendar3"></i> Events <span class="adm-menu-count" id="sidebarEventCount">0</span></button>
-      <button type="button" class="adm-menu-link" data-view="media"><i class="bi bi-images"></i> Media library</button>
-      <button type="button" class="adm-menu-link" data-view="giving"><i class="bi bi-heart"></i> Giving accounts</button>
-      <button type="button" class="adm-menu-link" data-view="settings"><i class="bi bi-sliders"></i> Church settings</button>
+      <button type="button" class="adm-menu-link active" data-view="overview" aria-current="page"><i class="bi bi-grid-1x2"></i> <span class="adm-menu-label">Overview</span></button>
+      <button type="button" class="adm-menu-link" data-view="events"><i class="bi bi-calendar3"></i> <span class="adm-menu-label">Events</span><span class="adm-menu-count" id="sidebarEventCount">0</span></button>
+      <button type="button" class="adm-menu-link" data-view="media"><i class="bi bi-images"></i> <span class="adm-menu-label">Media library</span></button>
+      <button type="button" class="adm-menu-link" data-view="giving"><i class="bi bi-heart"></i> <span class="adm-menu-label">Giving accounts</span></button>
+      <p class="adm-menu-section">SETTINGS</p><button type="button" class="adm-menu-link" data-view="settings"><i class="bi bi-sliders"></i> <span class="adm-menu-label">Church settings</span></button>
     </div>
-    <div class="adm-sidebar-bottom"><p>PREVIEW MODE</p><span>This dashboard uses local browser data. No changes are published.</span><a href="../index.html" target="_blank" rel="noopener noreferrer">View public website <i class="bi bi-arrow-up-right"></i></a></div>
+    <div class="adm-sidebar-bottom"><div class="adm-sidebar-controls"><button type="button" id="adminTheme" class="adm-menu-link" aria-pressed="false" aria-label="Switch to dark mode"><i class="bi bi-moon-stars"></i><span class="adm-menu-label">Light mode</span></button><button type="button" id="adminCollapse" class="adm-menu-link" aria-expanded="true" aria-controls="adminSidebar" aria-label="Collapse sidebar"><i class="bi bi-chevron-bar-left"></i><span class="adm-menu-label">Collapse</span></button></div><p>PREVIEW MODE</p><span>This dashboard uses local browser data. No changes are published.</span><a href="../index.html" target="_blank" rel="noopener noreferrer">View public website <i class="bi bi-arrow-up-right"></i></a></div>
   </aside>
   <div class="adm-overlay" id="adminOverlay" hidden></div>
   <div class="adm-workspace">
-    <header class="adm-topbar"><button type="button" id="adminToggle" class="adm-menu-toggle" aria-label="Open sidebar" aria-controls="adminSidebar" aria-expanded="false"><i class="bi bi-list"></i></button><span class="adm-breadcrumb">CGMK <i class="bi bi-chevron-right"></i> <span id="breadTitle">Overview</span></span><span class="adm-preview-pill"><span></span> Local preview</span></header>
+    <header class="adm-topbar"><button type="button" id="adminToggle" class="adm-menu-toggle" aria-label="Open sidebar" aria-controls="adminSidebar" aria-expanded="false"><i class="bi bi-list"></i></button><span class="adm-breadcrumb">CGMK <i class="bi bi-chevron-right"></i> <span id="breadTitle">Overview</span></span><div class="adm-topbar-tools"><div class="adm-search"><i class="bi bi-search" aria-hidden="true"></i><input id="adminSearch" type="search" placeholder="Find a section..." aria-label="Find an admin section"><div id="adminSearchResults" class="adm-search-results" hidden></div></div><span class="adm-preview-pill"><span></span> Local preview</span><span class="adm-profile" aria-label="Local admin workspace"><i class="bi bi-person-circle" aria-hidden="true"></i><span>Admin</span></span></div></header>
     <main id="adminMain" tabindex="-1">
       <section class="adm-view active" id="view-overview" aria-labelledby="overviewTitle">
         <div class="adm-page-heading"><div><p>WELCOME TO YOUR WORKSPACE</p><h1 id="overviewTitle">Church overview</h1><span>Keep your gatherings, content and giving details in one place.</span></div><button type="button" class="adm-primary" data-action="new-event"><i class="bi bi-plus-lg"></i> New event</button></div>
@@ -58,4 +58,4 @@
 <p class="adm-form-disclaimer">Use invented sample details only. Saving will never publish accounts or enable money transfers.</p>
 <div class="adm-dialog-actions"><button type="button" class="adm-secondary" id="givingCancel">Cancel</button><button type="submit" class="adm-primary">Save local preview</button></div></form></dialog>
 <div class="adm-toast" role="status" aria-live="polite" id="adminToast" hidden></div>
-<script src="../admin/admin.js" defer></script><script src="../admin/giving-preview.js" defer></script></body></html>
+<script src="../admin/admin.js?v=20261129-layout" defer></script><script src="../admin/giving-preview.js" defer></script></body></html>
