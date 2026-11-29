@@ -1011,11 +1011,11 @@ img,video,iframe{max-width:100%;}
 .cgmk-header.is-scrolled,.cgmk-header.cgmk-inner-header.is-scrolled{background:#080808!important;box-shadow:0 2px 20px rgba(0,0,0,.12)!important;}
 .cgmk-header .cgmk-nav a{color:white!important;}
 .cgmk-header .cgmk-nav-action,.cgmk-nav-action{
-  background:#fff!important;color:#080808!important;border:1px solid #fff!important;
+  background:#CC0000!important;color:#fff!important;border:1px solid #CC0000!important;
   opacity:1!important;backdrop-filter:none!important;text-shadow:none!important;
   box-shadow:0 3px 14px rgba(0,0,0,.2)!important;border-radius:7px!important;
 }
-.cgmk-header .cgmk-nav-action:hover,.cgmk-nav-action:hover{background:#eee!important;color:#080808!important;border-color:#eee!important;}
+.cgmk-header .cgmk-nav-action:hover,.cgmk-nav-action:hover{background:#A80000!important;color:#fff!important;border-color:#A80000!important;}
 .cgmk-month-section{scroll-margin-top:110px;}
 /* Small giving feature beside the monthly calendar */
 .cgmk-month-layout{align-items:stretch!important;}
