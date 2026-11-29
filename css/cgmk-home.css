@@ -1013,7 +1013,7 @@ img,video,iframe{max-width:100%;}
 .cgmk-header .cgmk-nav-action,.cgmk-nav-action{
   background:#CC0000!important;color:#fff!important;border:1px solid #CC0000!important;
   opacity:1!important;backdrop-filter:none!important;text-shadow:none!important;
-  box-shadow:0 3px 14px rgba(0,0,0,.2)!important;border-radius:7px!important;
+  box-shadow:0 3px 14px rgba(0,0,0,.2)!important;border-radius:999px!important;
 }
 .cgmk-header .cgmk-nav-action:hover,.cgmk-nav-action:hover{background:#A80000!important;color:#fff!important;border-color:#A80000!important;}
 .cgmk-month-section{scroll-margin-top:110px;}
@@ -1189,3 +1189,11 @@ img,video,iframe{max-width:100%;}
 .cgmk-give-help i{color:#E31C23;font-size:18px}
 @media(max-width:720px){.cgmk-give-directory-heading{display:block}.cgmk-give-directory-heading>p{margin-top:14px}.cgmk-give-secondary-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.cgmk-bank-grid{grid-template-columns:1fr}.cgmk-bank-group{padding:11px}.cgmk-bank-account{padding:15px}.cgmk-bank-account-number strong{font-size:24px}.cgmk-bank-country{font-size:10px}.cgmk-bank-identity strong{font-size:15px}.cgmk-give-secondary{min-height:0}}
+
+/* Keep navigation readable over changing video frames. */
+.cgmk-header,.cgmk-header.cgmk-inner-header{mix-blend-mode:normal!important;background:linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,.52) 65%,rgba(0,0,0,0))!important;}
+.cgmk-header.is-scrolled,.cgmk-header.cgmk-inner-header.is-scrolled{background:#080808!important;}
+.cgmk-header .cgmk-brand,.cgmk-header .cgmk-nav a{text-shadow:0 1px 5px rgba(0,0,0,.95)!important;}
+.cgmk-give-page .cgmk-bank-grid{grid-template-columns:minmax(0,1fr);}
+.cgmk-give-page .cgmk-bank-account p{font-size:15px;line-height:1.7;color:#333;}
+.cgmk-give-page .cgmk-bank-group{max-width:680px;}
