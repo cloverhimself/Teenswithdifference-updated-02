@@ -8,7 +8,16 @@
 <link rel="icon" href="https://res.cloudinary.com/htec4rnl/image/upload/c_pad,h_32,w_32/v1795313662/cgmk-official-emblem-uploaded-transparent.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="https://res.cloudinary.com/htec4rnl/image/upload/c_pad,h_192,w_192/v1795313662/cgmk-official-emblem-uploaded-transparent.png">
 <link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#1238B8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CGMK">
-<script src="js/cgmk-pwa.js" defer></script></head><body class="cgmk-give-page" id="top">
+<script src="js/cgmk-pwa.js" defer></script><style>
+.cgmk-give-page .cgmk-bank-account-number .cgmk-copy-account{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;height:auto;min-height:42px;padding:10px 14px;background:#111;color:#fff;border-radius:8px;font:700 13px 'Cabinet Grotesk',sans-serif;cursor:pointer}
+.cgmk-copy-account:focus-visible{outline:3px solid #1238B8;outline-offset:3px}
+.cgmk-give-page .cgmk-copy-status{min-height:1.5em;margin:8px 0;color:#176b38;font-weight:700}
+.cgmk-give-page .cgmk-transfer-notice{max-width:680px;margin:24px 0 0;padding:20px;border:1px solid #e7bb72;border-left:4px solid #a65d00;border-radius:8px;background:#fff7e8;color:#382407}
+.cgmk-transfer-notice h3{font:750 17px/1.4 'Cabinet Grotesk',sans-serif;margin:0 0 10px;color:#382407}
+.cgmk-transfer-notice p{font:500 15px/1.65 'Cabinet Grotesk',sans-serif;margin:8px 0;color:#382407}
+.cgmk-transfer-notice strong{font-weight:800}
+@media(max-width:360px){.cgmk-bank-account-number{flex-wrap:wrap}}
+</style></head><body class="cgmk-give-page" id="top">
 <header class="cgmk-header cgmk-inner-header" id="cgmkHeader">
 <a class="cgmk-brand" href="index.html" aria-label="CGMK Home">CGMK<span class="cgmk-brand-dot">.</span></a>
 <nav class="cgmk-nav" id="cgmkNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="media.html">Media</a><a href="index.html#activities">Events</a>
@@ -29,14 +38,39 @@
     <section class="cgmk-bank-group" aria-label="Church giving account">
       <header class="cgmk-bank-header"><div class="cgmk-bank-identity"><span class="cgmk-bank-symbol" aria-hidden="true"><i class="bi bi-bank"></i></span><div><strong>Ecobank Nigeria Plc</strong><small>Church giving account</small></div></div><span class="cgmk-bank-country">NGN · Nigeria</span></header>
       <div class="cgmk-bank-grid">
-        <article class="cgmk-bank-account"><span>ACCOUNT NUMBER</span><div class="cgmk-bank-account-number"><strong>3991001945</strong></div><p><strong>Account name:</strong> CHRIST GOSPEL MISSION INTL.</p><p><strong>Bank:</strong> Ecobank Nigeria Plc</p></article>
+        <article class="cgmk-bank-account"><span>ACCOUNT NUMBER</span><div class="cgmk-bank-account-number"><strong id="givingAccountNumber">3991001945</strong><button type="button" class="cgmk-copy-account" id="copyGivingAccount" aria-label="Copy account number"><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span></button></div><p class="cgmk-copy-status" id="givingCopyStatus" role="status" aria-live="polite"></p><p><strong>Account name:</strong> CHRIST GOSPEL MISSION INTL.</p><p><strong>Bank:</strong> Ecobank Nigeria Plc</p></article>
       </div>
     </section>
-    <p class="cgmk-give-help"><i class="bi bi-shield-check" aria-hidden="true"></i> Confirm the account name in your banking app before completing your transfer. Where possible, include the purpose of your giving in the transfer narration, such as Tithe or Offering.</p>
+    <aside class="cgmk-transfer-notice" aria-labelledby="givingNoticeTitle">
+<h3 id="givingNoticeTitle"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Important: Before making a transfer</h3>
+<p><strong>Transfer description / narration:</strong> Please state the purpose of your giving in your banking app, for example <strong>Tithe</strong> or <strong>Offering</strong>. This helps the church identify your payment correctly.</p>
+<p><strong>Confirm the recipient:</strong> Ensure the account name matches CHRIST GOSPEL MISSION INTL. before completing your transfer.</p>
+</aside>
   </div>
 </section>
 </main>
 <footer class="cgmk-footer" id="footer"><div class="cgmk-site-container"><div class="cgmk-footer-top"><div class="cgmk-footer-lead"><a class="cgmk-footer-logo" href="index.html">CGMK</a><h2>Growing in Christ.<br>Living with purpose.</h2><p>We'd love to welcome you to our church family in Karu, Abuja.</p></div><div class="cgmk-footer-columns"><div class="cgmk-footer-col"><h3>Explore</h3><a href="index.html">Home</a><a href="about.html">About</a><a href="media.html">Media</a><a href="index.html#activities">Events</a>
 <a href="give.html">Give</a><a href="contact.html">Contact</a></div><div class="cgmk-footer-col"><h3>Connect</h3><a href="https://wa.me/2348033193319" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2348033193319">Call us</a><a href="https://www.youtube.com/@cgmkaruabuja977" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/cgmkaruabuja/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></div><div class="cgmk-footer-type">CGMK</div><div class="cgmk-footer-bottom"><span>&copy; 2026 Christ Gospel Mission Karu.</span><span>Karu, Abuja, Nigeria</span><a href="#top">Back to top <i class="bi bi-arrow-up"></i></a></div></div></footer>
 <script src="js/cgmk-home.js?v=20261122-drawer-v3"></script>
-</body></html>
+<script>
+(function(){
+ const button=document.getElementById('copyGivingAccount');
+ const number=document.getElementById('givingAccountNumber');
+ const status=document.getElementById('givingCopyStatus');
+ const label=button.querySelector('span');
+ let timer;
+ button.addEventListener('click',async function(){
+  clearTimeout(timer);
+  try{
+   if(!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(number.textContent.trim());
+   status.textContent='Account number copied!'; label.textContent='Copied!';
+  }catch(error){
+   const selection=window.getSelection();
+   if(selection){const range=document.createRange();range.selectNodeContents(number);selection.removeAllRanges();selection.addRange(range);}
+   status.textContent='Unable to copy automatically. Please copy the selected number manually.';label.textContent='Copy';
+  }
+  timer=setTimeout(function(){status.textContent='';label.textContent='Copy';},4000);
+ });
+})();
+</script></body></html>
