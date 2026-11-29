@@ -55,3 +55,23 @@
  .cgmk-month-section .cgmk-calendar-controls button { width:30px; height:30px; }
  .cgmk-month-section .cgmk-calendar-days button { font-size:12px; }
 }
+
+/* Ring-bound desk calendar, adapted to CGMK's existing interactive grid. */
+.cgmk-month-section .cgmk-calendar{padding:0!important;background:#fff!important;border:1px solid #e7e3e3!important;border-radius:16px!important;box-shadow:0 3px 0 #e3e0e0,0 6px 0 #f3f1f1,0 12px 25px rgba(0,0,0,.07)!important;overflow:visible;}
+.cgmk-month-section .cgmk-calendar-header{position:relative;align-items:flex-start;background:#CC0000;color:#fff;padding:clamp(22px,4vw,40px) clamp(20px,3vw,32px) 30px;border-radius:15px 15px 0 0;margin:0!important;min-height:150px;}
+.cgmk-month-section .cgmk-calendar-display-day{display:block;font:800 clamp(58px,8vw,96px)/.95 "Cabinet Grotesk",sans-serif;letter-spacing:-.065em;color:#fff;}
+.cgmk-month-section .cgmk-calendar-header h3{color:#fff!important;font:650 clamp(20px,3vw,36px)/1.15 "Cabinet Grotesk",sans-serif;letter-spacing:-.035em;margin:8px 0 0;}
+.cgmk-month-section .cgmk-calendar-header::before,.cgmk-month-section .cgmk-calendar-header::after{content:"";position:absolute;bottom:-15px;width:9px;height:30px;background:linear-gradient(90deg,#d7d7d7,#fff 45%,#d0d0d0);border-radius:4px;box-shadow:0 2px 3px #0004;z-index:2;pointer-events:none;}
+.cgmk-month-section .cgmk-calendar-header::before{left:12%;}
+.cgmk-month-section .cgmk-calendar-header::after{right:12%;}
+.cgmk-month-section .cgmk-calendar-controls button{background:#fff;color:#9c0000;border:0;}
+.cgmk-month-section .cgmk-calendar-controls button:hover{background:#ffe5e5;}
+.cgmk-month-section .cgmk-calendar-controls button:focus-visible{outline-color:#fff;}
+.cgmk-month-section .cgmk-calendar-weekdays,.cgmk-month-section .cgmk-calendar-days{width:auto;margin-left:clamp(10px,2.2vw,24px);margin-right:clamp(10px,2.2vw,24px);}
+.cgmk-month-section .cgmk-calendar-weekdays{margin-top:28px;margin-bottom:8px;}
+.cgmk-month-section .cgmk-calendar-weekdays span{color:#a80000;font-weight:800;text-transform:uppercase;}
+.cgmk-month-section .cgmk-calendar-days button{border-radius:6px;aspect-ratio:1.15;}
+.cgmk-month-section .cgmk-calendar-days button.is-today{border-color:#cc0000;color:#a80000;font-weight:800;}
+.cgmk-month-section .cgmk-calendar-days button.is-selected{background:#1238B8;color:#fff;}
+.cgmk-month-section .cgmk-calendar-legend{padding:12px clamp(10px,2.2vw,24px) 20px;margin:0!important;flex-wrap:wrap;}
+@media(max-width:380px){.cgmk-month-section .cgmk-calendar-header{min-height:135px;padding:20px 16px 26px;}.cgmk-month-section .cgmk-calendar-weekdays span{font-size:10px;}}
