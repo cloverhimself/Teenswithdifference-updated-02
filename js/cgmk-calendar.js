@@ -18,6 +18,8 @@
  const todayUTC=Date.UTC(today.year,today.month,today.day);
  function renderCalendar(){
    monthHeading.textContent=monthName(year,month);days.replaceChildren();
+   const displayDay=document.querySelector('#calendarDisplayDay');
+   if(displayDay)displayDay.textContent=selected?Number(selected.slice(-2)):(year===today.year&&month===today.month?today.day:1);
    const first=new Date(Date.UTC(year,month,1)).getUTCDay();
    const total=new Date(Date.UTC(year,month+1,0)).getUTCDate();
    for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='cgmk-calendar-blank';days.append(blank);}
